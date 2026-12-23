@@ -1,0 +1,9 @@
+services:
+  generator:
+    build: .
+    image: kades-generator:local
+    ports:
+      - "127.0.0.1:${GENERATOR_PORT:-8080}:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,220 @@
+@scope (.generator) {
+  .page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px 20px;
+    margin-bottom: 25px;
+  }
+  h1 {
+    flex: 1 1 18rem;
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+  p {
+    line-height: 1.5;
+    margin: 0.5rem 0;
+  }
+  .notice {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    background: var(--surface-soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-left: auto;
+  }
+  .actions button {
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .secondary {
+    padding: 11px 15px;
+    background: var(--surface);
+    color: var(--nav-text, var(--text));
+  }
+  .secondary:hover {
+    background: var(--surface-soft);
+  }
+  .actions .primary {
+    padding: 12px 19px;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 550;
+    box-shadow: 0 2px 3px #102f2812;
+  }
+  .primary:hover {
+    background: var(--accent-hover);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .fields {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+    padding: 20px 23px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .panel-body {
+    display: grid;
+    gap: 0.8rem;
+    padding: 22px 23px;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 0.9rem;
+  }
+  .check {
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
+  }
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+  input:not([type="checkbox"]),
+  select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (max-width: 1050px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 650px) {
+    .panel-heading,
+    .panel-body {
+      padding: 18px;
+    }
+  }
+  @media (max-width: 540px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+.generator .notice[role="alert"] {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+  border-left-width: 5px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .generator .notice[role="alert"] {
+  background: #501c24;
+  color: #ffcece;
+  border-color: #ff6069;
+}
+.generator .field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.generator .caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.generator .check {
+  align-items: center;
+}
+.generator .notice {
+  margin: 0 0 1rem;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.generator .actions input[hidden] {
+  display: none;
+}
+@media (max-width: 420px) {
+  .generator .actions button {
+    padding: 10px 11px;
+  }
+  .generator .actions {
+    gap: 6px;
+  }
+}
+
+/* Paint the entire option row inside the browser's top-layer picker.
+   Older browsers keep their native keyboard and touch controls. */
+@supports (appearance: base-select) {
+  .generator select,
+  .generator select::picker(select) {
+    appearance: base-select;
+  }
+  .generator select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    max-width: calc(100vw - 16px);
+    padding: 4px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px #0002;
+  }
+  .generator select option {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    padding: 9px 10px;
+    white-space: normal;
+    border-radius: 5px;
+    color: var(--text);
+  }
+  .generator select option:checked {
+    font-weight: 600;
+  }
+  .generator select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+  .generator select option:is(:hover, :focus-visible) {
+    background-color: var(--accent-soft);
+  }
+}
+
+.generator .version{font-size:.66em;color:var(--text-soft);font-weight:500;white-space:nowrap}
