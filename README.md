@@ -10,7 +10,7 @@ Prepare Kaspersky installation files in your browser, review the output as you t
 
 </div>
 
-<!-- ![Kaspersky VM configuration form and live JSON preview](images/page.png) -->
+![Kaspersky VM configuration form and live JSON preview](images/page.png)
 
 ## Choose a generator
 
